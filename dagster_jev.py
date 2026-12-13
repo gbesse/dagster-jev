@@ -3,6 +3,8 @@ from jev_common import JevClient
 
 def semantic_asset_check(asset, *, question, text_metadata_key='content', threshold=0.8, client=None):
     import dagster as dg
+    if not isinstance(text_metadata_key, str) or not text_metadata_key.strip():
+        raise ValueError("Clé de métadonnée requise / Metadata key required / Se requiere clave de metadatos")
     judge = client or JevClient(question, threshold=threshold)
     asset_key = asset.key if hasattr(asset, 'key') else dg.AssetKey.from_coercible(asset)
 
@@ -13,6 +15,8 @@ def semantic_asset_check(asset, *, question, text_metadata_key='content', thresh
             return dg.AssetCheckResult(passed=False, metadata={'jev_route': 'failure'})
         value = event.dagster_event.event_specific_data.materialization.metadata.get(text_metadata_key)
         text = getattr(value, 'value', None)
+        if not isinstance(text,str) or not text.strip():
+            return dg.AssetCheckResult(passed=False, metadata={'jev_route':'review','jev_reason':'empty_metadata'})
         result = judge.decide(text)
         return dg.AssetCheckResult(passed=result['route'] == 'yes',
                                    metadata={'jev_route': result['route'],
