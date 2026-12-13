@@ -49,3 +49,12 @@ ES: si Python no encuentra los certificados raíz, defina `SSL_CERT_FILE` con un
 Platform / Plateforme / Plataforma: [Dagster documentation](https://docs.dagster.io/guides/test/asset-checks).
 
 MIT license. Community project; not an official Dagster integration.
+
+
+## Mise à jour / Update / Actualización
+
+Le contrôle distingue une métadonnée absente d’un verdict et ne soumet pas de texte vide au fournisseur.
+
+Treat missing asset metadata as review and avoid sending empty text to the provider.
+
+Enviar a revisión si faltan metadatos y evitar enviar texto vacío al proveedor.
